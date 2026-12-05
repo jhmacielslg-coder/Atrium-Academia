@@ -1,0 +1,6 @@
+{
+  "name": "Atrium Academia — Conceito em Saúde",
+  "description": "Landing page oficial da Atrium Academia em Formosa - GO. Musculação, Funcional, Ritmos, Cardio e App Atrium.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
