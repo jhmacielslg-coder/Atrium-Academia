@@ -7,10 +7,13 @@
   <title>Atrium Academia — Conceito em Saúde | Formosa - GO</title>
   <meta name="description"
     content="Landing page oficial da Atrium Academia em Formosa - GO. Conceito em saúde para você alcançar sua melhor versão. Musculação, Funcional, Ritmos, Cardio e App Atrium." />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
   <meta property="og:title" content="Atrium Academia — Conceito em Saúde" />
   <meta property="og:description"
     content="Landing page oficial da Atrium Academia em Formosa - GO. Musculação, Funcional, Ritmos, Cardio e App Atrium." />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="image/hero-desktop.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1535,11 +1538,12 @@
       }
 
       .app-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 44px;
       }
 
       .app-content {
+        min-width: 0;
         max-width: 100%;
         margin: 0 auto;
         text-align: center;
@@ -1697,10 +1701,41 @@
       }
 
       .phones-showcase {
-        min-height: 370px;
-        transform: scale(0.8);
-        transform-origin: center center;
-        margin: -32px 0;
+        min-height: auto;
+        width: 100%;
+        max-width: 100%;
+        padding: 8px 0 12px;
+      }
+
+      .phone-frame {
+        width: 178px;
+        height: 368px;
+        border-radius: 28px;
+        padding: 8px;
+        flex-shrink: 0;
+      }
+
+      .phone-frame.phone-left {
+        transform: rotate(-5deg) translateX(10px) translateY(-4px);
+      }
+
+      .phone-frame.phone-right {
+        transform: rotate(4deg) translateX(-10px) translateY(8px);
+      }
+
+      .phone-screen {
+        border-radius: 22px;
+        padding: 10px 10px 12px;
+      }
+
+      .progress-ring-box,
+      .progress-ring-svg {
+        width: 100px;
+        height: 100px;
+      }
+
+      .progress-ring-value {
+        font-size: 1.25rem;
       }
 
       .app-features-grid {
@@ -1734,14 +1769,119 @@
     }
 
     @media (max-width: 480px) {
-      .phones-showcase {
-        min-height: 320px;
-        transform: scale(0.68);
-        margin: -52px 0;
+      .phone-frame {
+        width: 154px;
+        height: 326px;
+        border-radius: 24px;
+        padding: 7px;
+      }
+
+      .phone-frame.phone-left {
+        transform: rotate(-4deg) translateX(8px) translateY(-2px);
+      }
+
+      .phone-frame.phone-right {
+        transform: rotate(4deg) translateX(-8px) translateY(6px);
+      }
+
+      .phone-notch {
+        width: 56px;
+        height: 12px;
+        margin: -10px auto 6px;
+      }
+
+      .phone-statusbar {
+        font-size: 0.54rem;
+        margin-bottom: 4px;
+      }
+
+      .progress-ring-box,
+      .progress-ring-svg {
+        width: 86px;
+        height: 86px;
+        margin: 2px auto 6px;
+      }
+
+      .progress-ring-value {
+        font-size: 1.05rem;
+      }
+
+      .progress-ring-sub {
+        font-size: 0.54rem;
+      }
+
+      .phone-greeting {
+        font-size: 0.68rem;
+        margin-bottom: 8px;
+      }
+
+      .phone-cta {
+        font-size: 0.64rem;
+        padding: 7px 8px;
+      }
+
+      .phone2-hero-card {
+        padding: 7px;
+      }
+
+      .phone2-section-label {
+        font-size: 0.54rem;
+        gap: 4px;
+        white-space: nowrap;
+      }
+
+      .phone2-section-label strong {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .phone2-section-label span {
+        font-size: 0.5rem;
+        flex-shrink: 0;
+      }
+
+      .exercise-list {
+        gap: 4px;
+      }
+
+      .exercise-row {
+        font-size: 0.54rem;
+        padding: 4px 5px;
+        gap: 4px;
+      }
+
+      .exercise-row-left {
+        min-width: 0;
+        gap: 4px;
+      }
+
+      .exercise-row-left > span:last-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .exercise-dot {
+        width: 14px;
+        height: 14px;
+        font-size: 0.45rem;
+      }
+
+      .exercise-meta {
+        font-size: 0.5rem;
+        white-space: nowrap;
+        flex-shrink: 0;
       }
 
       .brand-subtitle {
         display: none;
+      }
+    }
+
+    @media (max-width: 359px) {
+      .phone-frame {
+        width: 136px;
+        height: 296px;
       }
     }
   </style>
@@ -1750,14 +1890,14 @@
 <body>
 
   <!-- ==========================================================================
-       1. HEADER FIXO (GLASSMORPHISM) — SEM MENU HAMBÚRGUER NO MOBILE
+       1. HEADER FIXO (GLASSMORPHISM)
        ========================================================================== -->
   <header class="site-header" id="topo">
     <div class="container header-inner">
       <!-- Logotipo Oficial ATRIUM academia -->
       <a href="#topo" class="brand-logo" aria-label="Atrium Academia - Início">
         <div class="brand-mark-wrap">
-          <img src="image/logo-atrium.jpg" alt="Logo Atrium Academia" class="brand-mark-img" />
+          <img src="image/logo-atrium-sm.webp" alt="Logo Atrium Academia" class="brand-mark-img" />
         </div>
         <div class="brand-text-wrap">
           <span class="brand-title">ATRIUM</span>
@@ -1809,8 +1949,8 @@
     <section class="hero-section" aria-labelledby="hero-title">
       <div class="hero-media-wrapper">
         <picture class="hero-picture">
-          <source media="(max-width: 768px)" srcset="image/hero-mobile.png" />
-          <img src="image/hero-desktop.png"
+          <source media="(max-width: 768px)" srcset="image/hero-mobile.webp" />
+          <img src="image/hero-desktop.webp"
             alt="Fachada e estrutura moderna da Atrium Academia em Formosa - GO" class="hero-image" />
         </picture>
         <div class="hero-scrim"></div>
@@ -1911,7 +2051,7 @@
               target="_blank" rel="noopener noreferrer" aria-label="Saiba mais sobre Força e Musculação no WhatsApp"
               style="position:absolute;inset:0;z-index:4;"></a>
             <div class="program-card-media">
-              <img src="image/programa-musculacao.jpg"
+              <img src="image/programa-musculacao.webp"
                 alt="Programa Força e Musculação na Atrium Academia" loading="lazy" />
             </div>
             <div class="program-card-overlay"></div>
@@ -1933,7 +2073,7 @@
               target="_blank" rel="noopener noreferrer" aria-label="Saiba mais sobre Treinamento Funcional no WhatsApp"
               style="position:absolute;inset:0;z-index:4;"></a>
             <div class="program-card-media">
-              <img src="image/programa-funcional.jpg"
+              <img src="image/programa-funcional.webp"
                 alt="Programa Treinamento Funcional na Atrium Academia" loading="lazy" />
             </div>
             <div class="program-card-overlay"></div>
@@ -1955,7 +2095,7 @@
               target="_blank" rel="noopener noreferrer" aria-label="Saiba mais sobre Ritmos e Aulas no WhatsApp"
               style="position:absolute;inset:0;z-index:4;"></a>
             <div class="program-card-media">
-              <img src="image/programa-ritmos.jpg"
+              <img src="image/programa-ritmos.webp"
                 alt="Programa Ritmos e Aulas Coletivas na Atrium Academia" loading="lazy" />
             </div>
             <div class="program-card-overlay"></div>
@@ -1977,7 +2117,7 @@
               target="_blank" rel="noopener noreferrer" aria-label="Saiba mais sobre Superação e Cardio no WhatsApp"
               style="position:absolute;inset:0;z-index:4;"></a>
             <div class="program-card-media">
-              <img src="image/programa-cardio.jpg"
+              <img src="image/programa-cardio.webp"
                 alt="Programa Superação e Cardio na Atrium Academia" loading="lazy" />
             </div>
             <div class="program-card-overlay"></div>
@@ -2126,7 +2266,7 @@
                 </div>
                 <!-- Mini Logo Circular Laranja -->
                 <div class="brand-mark-wrap" style="width:42px;height:42px;margin:0 auto;">
-                  <img src="image/logo-atrium.jpg" alt="Atrium" class="brand-mark-img" />
+                  <img src="image/logo-atrium-sm.webp" alt="Atrium" class="brand-mark-img" />
                 </div>
               </div>
 
@@ -2166,7 +2306,7 @@
 
                 <div class="phone2-hero-card">
                   <div class="brand-mark-wrap" style="width:34px;height:34px;margin:0 auto 6px;">
-                    <img src="image/logo-atrium.jpg" alt="Atrium" class="brand-mark-img" />
+                    <img src="image/logo-atrium-sm.webp" alt="Atrium" class="brand-mark-img" />
                   </div>
                   <p class="phone-greeting" style="font-size:0.74rem;margin-bottom:8px;">
                     Bom dia!<br />Você consegue!
@@ -2288,13 +2428,13 @@
                   d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.98 1.07.08 2.15-.54 2.82-1.35Z" />
               </svg>
               <span class="store-btn-text">
-                <span class="store-btn-small">Disponível na</span>
-                <span class="store-btn-big">App Store</span>
+                <span class="store-btn-small">Solicitar acesso</span>
+                <span class="store-btn-big">App iPhone (iOS)</span>
               </span>
             </a>
 
             <a href="https://wa.me/556136421666?text=Ol%C3%A1!%20Sou%20aluno/interessado%20e%20gostaria%20de%20receber%20o%20acesso%20ao%20App%20Atrium%20para%20Android%20(Google%20Play)."
-              target="_blank" rel="noopener noreferrer" class="store-btn" aria-label="Disponível no Google Play">
+              target="_blank" rel="noopener noreferrer" class="store-btn" aria-label="Solicitar acesso ao App Atrium para Android">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M3.6 2.4C3.2 2.8 3 3.4 3 4.2v15.6c0 .8.2 1.4.6 1.8l.1.1L13 12.4v-.8L3.7 2.3l-.1.1z"
                   fill="#32BBFF" />
@@ -2304,8 +2444,8 @@
                 <path d="M16.2 8.6 5.5 2.4c-.8-.5-1.5-.4-1.9 0L13 12l3.2-3.4z" fill="#10B981" />
               </svg>
               <span class="store-btn-text">
-                <span class="store-btn-small">Disponível no</span>
-                <span class="store-btn-big">Google Play</span>
+                <span class="store-btn-small">Solicitar acesso</span>
+                <span class="store-btn-big">App Android</span>
               </span>
             </a>
           </div>
@@ -2443,7 +2583,7 @@
         <div class="footer-brand-col">
           <a href="#topo" class="brand-logo" aria-label="Atrium Academia - Topo">
             <div class="brand-mark-wrap">
-              <img src="image/logo-atrium.jpg" alt="Logo Atrium Academia" class="brand-mark-img" />
+              <img src="image/logo-atrium-sm.webp" alt="Logo Atrium Academia" class="brand-mark-img" />
             </div>
             <div class="brand-text-wrap">
               <span class="brand-title">ATRIUM</span>
